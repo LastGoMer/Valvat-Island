@@ -2,130 +2,71 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Velvet Island</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velvet Island — Prologue</title>
 <style>
-:root{
-  --bg:#08080b;--panel:#111116;--panel2:#19191f;--line:#34343d;
-  --pink:#e47b9e;--purple:#a66bd0;--text:#f2edf2;--muted:#aaa1ad;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.app{min-height:100vh;display:flex;max-width:1500px;margin:auto;background:
- radial-gradient(circle at 80% 10%,#25202b55,transparent 34%),
- repeating-linear-gradient(135deg,#ffffff05 0 2px,transparent 2px 26px),var(--bg)}
-.sidebar{width:220px;flex:0 0 220px;background:#09090d;border-right:1px solid #28242d;padding:14px 12px;min-height:100vh}
-.brand{text-align:center;margin-bottom:14px}
-.brand-mark{height:76px;border:1px solid #433044;border-radius:8px;background:linear-gradient(135deg,#31192d,#12121a 60%,#40213a);display:grid;place-items:center;margin-bottom:8px;color:#f5b1cb;font-weight:800;letter-spacing:2px}
-.brand h1{font-size:17px;color:#f0a2bd;letter-spacing:1.4px}
-.version{font-size:11px;color:#928894}
-.panel{background:#111116;border:1px solid #302b35;border-radius:7px;padding:9px;margin:10px 0}
-.soundrow{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:12px;margin:4px 0}
-.toggle,.sidebtn,.choice,.mainbtn,.secondary{border:1px solid #39323d;background:#17151c;color:var(--text);border-radius:5px;padding:8px 10px;cursor:pointer}
-.toggle{font-size:11px;padding:3px 8px;color:#f0a2bd}
-.date{text-align:center;font-size:12px;line-height:1.55}
-.date small{color:var(--muted)}
-.sidebtn{display:block;width:100%;margin:6px 0;text-align:center;font-size:12px;background:#101015}
-.sidebtn:hover,.choice:hover,.secondary:hover{border-color:var(--pink);background:#211923}
-.main{flex:1;min-width:0;padding:24px;display:flex;align-items:center;justify-content:center}
-.screen{width:min(760px,100%);min-height:430px;padding:clamp(18px,4vw,38px);border:1px solid #29252e;border-radius:10px;background:#0d0d12eF;box-shadow:0 18px 60px #0008}
-h2{color:#ef9fbb;font-size:clamp(23px,4vw,32px);margin-bottom:12px}
-p{color:#d7ced8;margin:0 0 15px;white-space:pre-line}
-.muted{color:var(--muted)}
-.actions{display:flex;flex-direction:column;gap:9px;margin-top:22px}
-.choice{text-align:left;padding:12px 14px;font-size:14px}
-.mainbtn{background:linear-gradient(120deg,#bd527f,#7447a2);border:0;font-weight:700;padding:11px 18px}
-.secondary{padding:11px 18px}
-input{width:100%;max-width:320px;background:#17151c;border:1px solid #514153;border-radius:6px;padding:12px;color:white;font-size:16px;margin:12px 0}
-.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid #302b35}
-.stats{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
-.stats b{color:#f0a2bd}
-.mobile-menu{display:none;position:fixed;z-index:5;top:10px;left:10px;background:#bd527f;color:white;border:0;border-radius:6px;padding:9px 12px;font-size:18px}
-.overlay{display:none}
-@media(max-width:700px){
- .mobile-menu{display:block}
- .sidebar{position:fixed;z-index:4;top:0;bottom:0;left:0;transform:translateX(-105%);transition:.2s;box-shadow:12px 0 30px #0008}
- .sidebar.open{transform:translateX(0)}
- .main{padding:62px 12px 18px;align-items:flex-start}
- .screen{min-height:calc(100vh - 82px);padding:20px 16px}
- .topline{padding-left:44px;align-items:flex-start;flex-direction:column}
-}
+:root{--bg:#09090d;--panel:#14131a;--panel2:#1c1922;--line:#38313d;--pink:#df789d;--violet:#9869bd;--text:#f4edf2;--muted:#b4a8b5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#382237 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.6 system-ui,Segoe UI,sans-serif}
+button,input{font:inherit}.layout{display:flex;min-height:100vh}.sidebar{width:230px;flex-shrink:0;background:#0c0b10;border-right:1px solid var(--line);padding:18px}.logo{text-align:center;color:#f0a4bf;font-weight:800;letter-spacing:2px;font-size:19px;margin:12px 0 24px}.logo small{display:block;color:var(--muted);font-size:11px;font-weight:400;letter-spacing:1px}.sidebtn{display:block;width:100%;margin:8px 0;padding:10px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:7px;text-align:left;cursor:pointer}.sidebtn:hover,.choice:hover{border-color:var(--pink)}.sideinfo{margin:14px 0;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;text-align:center;color:var(--muted);font-size:13px}
+main{width:min(1100px,100%);margin:auto;padding:28px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:24px;color:var(--muted);font-size:13px}.card{background:#111016ed;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,32px);box-shadow:0 18px 50px #0007}.eyebrow{color:var(--pink);letter-spacing:2px;text-transform:uppercase;font-size:11px}h1,h2{line-height:1.2}h1{font-size:clamp(27px,4vw,42px);margin:8px 0 14px}h2{color:#f0a4bf;margin:0 0 14px}.muted{color:var(--muted)}.actions{display:grid;gap:10px;margin-top:22px}.choice,.primary,.secondary{border-radius:7px;padding:12px 15px;cursor:pointer}.choice{background:var(--panel2);border:1px solid var(--line);color:var(--text);text-align:left}.primary{background:linear-gradient(120deg,#b74d79,#744a9b);border:0;color:white;font-weight:700}.secondary{background:transparent;border:1px solid var(--line);color:var(--text)}input{display:block;width:min(340px,100%);padding:12px;background:#201b25;border:1px solid #594355;border-radius:7px;color:white;margin:14px 0}.scene{display:grid;grid-template-columns:minmax(170px,250px) 1fr;gap:22px;align-items:start}.portrait{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:9px;border:1px solid #594355;background:#211c25}.speaker{color:var(--pink);font-weight:700;margin-bottom:8px}.dialogue{white-space:pre-line}.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:18px}.person{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden}.person img{width:100%;height:210px;object-fit:cover;display:block}.person div{padding:10px}.person b{color:#f0a4bf}.person small{display:block;color:var(--muted);margin-top:3px}
+@media(max-width:720px){.layout{display:block}.sidebar{width:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px}.logo{margin:5px}.sidebtn{display:inline-block;width:auto;margin:4px;font-size:12px}.sideinfo{display:inline-block;margin:4px;padding:8px}main{padding:14px}.scene{grid-template-columns:105px 1fr;gap:12px}.portrait{aspect-ratio:3/4}.person img{height:175px}}
 </style>
 </head>
 <body>
-<button class="mobile-menu" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Открыть меню">☰</button>
-<div class="app">
+<div class="layout">
 <aside class="sidebar">
-  <div class="brand">
-    <div class="brand-mark">VELVET ISLAND</div>
-    <h1>VELVET ISLAND</h1>
-    <div class="version">v0.2 • Web prototype</div>
-  </div>
-  <div class="panel">
-    <div class="soundrow"><span>Музыка</span><button class="toggle" onclick="toggle(this)">Выкл</button></div>
-    <div class="soundrow"><span>Эффекты</span><button class="toggle" onclick="toggle(this)">Выкл</button></div>
-  </div>
-  <div class="panel date"><b id="dayLabel">День 0</b><br><small id="timeLabel">До начала истории</small></div>
-  <button class="sidebtn" onclick="showInventory()">ИНВЕНТАРЬ</button>
-  <button class="sidebtn" onclick="saveGame()">СОХРАНИТЬ</button>
-  <button class="sidebtn" onclick="loadGame()">ЗАГРУЗИТЬ</button>
-  <button class="sidebtn" onclick="showSettings()">НАСТРОЙКИ</button>
-  <button class="sidebtn" onclick="if(confirm('Начать сначала?')) location.reload()">ПЕРЕЗАПУСТИТЬ</button>
+ <div class="logo">VELVET ISLAND<small>STORY PROTOTYPE • 0.3</small></div>
+ <div class="sideinfo" id="day">День 0 · Пролог</div>
+ <button class="sidebtn" onclick="showPeople()">Персонажи</button>
+ <button class="sidebtn" onclick="showInventory()">Инвентарь</button>
+ <button class="sidebtn" onclick="save()">Сохранить</button>
+ <button class="sidebtn" onclick="load()">Загрузить</button>
+ <button class="sidebtn" onclick="location.reload()">В начало</button>
+ <p class="muted" style="font-size:11px;margin-top:20px">Фотографии — реальные фотопортреты со стоковых изображений. Для публикации проверь условия лицензии выбранных файлов.</p>
 </aside>
-<main class="main">
-<section class="screen">
-  <div class="topline"><div class="stats" id="stats">Игрок: <b>не создан</b></div><div class="muted" id="chapter">ПРОЛОГ</div></div>
-  <div id="content">
-    <h2>Velvet Island</h2>
-    <p>История начинается не на острове…</p>
-    <p class="muted">Интерактивная история с выбором, заданиями и исследованием загадочного курорта.</p>
-    <div class="actions">
-      <button class="mainbtn" onclick="nameScreen()">Начать новую игру</button>
-      <button class="secondary" onclick="loadGame()">Продолжить</button>
-    </div>
-  </div>
-</section>
+<main>
+ <div class="top"><span id="player">ИСТОРИЯ · ВЫБОРЫ И ПОСЛЕДСТВИЯ</span><span>RU</span></div>
+ <section class="card" id="view">
+  <div class="eyebrow">Интерактивная история</div><h1>Velvet Island</h1>
+  <p>Некоторые приглашения слишком заманчивы, чтобы быть случайными. А некоторые острова хранят больше секретов, чем кажется на карте.</p>
+  <p class="muted">Начни пролог, чтобы познакомиться с героем и узнать, почему его пригласили на закрытый курорт.</p>
+  <div class="actions"><button class="primary" onclick="nameScreen()">Начать новую игру</button><button class="secondary" onclick="load()">Продолжить</button></div>
+ </section>
 </main>
 </div>
 <script>
-const $=s=>document.querySelector(s);
-let state={name:"",day:0,chapter:"Пролог",scene:"intro",inventory:["Телефон","Ключ от номера"],flags:{}};
-function toggle(btn){btn.textContent=btn.textContent==="Выкл"?"Вкл":"Выкл";btn.style.background=btn.textContent==="Вкл"?"#713d60":""}
-function update(){
- $("#dayLabel").textContent=`День ${state.day}`;
- $("#timeLabel").textContent=state.day===0?"До начала истории":"Островной курорт";
- $("#stats").innerHTML=`Игрок: <b>${escapeHtml(state.name||"не создан")}</b>　 День: <b>${state.day}</b>`;
- $("#chapter").textContent=state.chapter.toUpperCase();
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(title,text,choices){
- $("#content").innerHTML=`<h2>${escapeHtml(title)}</h2><p>${escapeHtml(text)}</p><div class="actions" id="actions"></div>`;
- choices.forEach(c=>{let b=document.createElement("button");b.className="choice";b.textContent=c.label;b.onclick=c.run;$("#actions").append(b)});
- update();
-}
-function nameScreen(){
- $("#content").innerHTML=`<h2>Как тебя зовут?</h2><p>Имя будет использоваться в диалогах.</p><input id="playerName" maxlength="18" placeholder="Введи имя"><div class="actions"><button class="mainbtn" onclick="startGame()">Продолжить</button></div>`;
- $("#playerName").focus();
-}
-function startGame(){
- const n=$("#playerName").value.trim();if(n.length<2){alert("Введи имя (минимум 2 символа).");return}
- state.name=n;state.day=0;state.chapter="Пролог";state.scene="home";homeScene();
-}
-function homeScene(){
- render("Дома",`Уже поздний вечер. ${state.name}, после непростого дня ты получаешь неожиданное сообщение: тебе предлагают бесплатную поездку на закрытый островной курорт. Предложение кажется странным, но любопытство берёт верх.`,[
- {label:"Изучить сообщение",run:()=>render("Неожиданное приглашение","В сообщении указаны дата поездки, трансфер и контакт организатора. Условия можно проверить перед подтверждением.",[{label:"Подтвердить поездку",run:travelScene},{label:"Отложить решение",run:()=>render("Пауза","Ты сохраняешь сообщение и решаешь сначала собрать больше информации.",[{label:"Вернуться к приглашению",run:homeScene}])}])}
- ]);
-}
-function travelScene(){state.day=1;state.chapter="Первый день";render("Дорога",`На следующий день трансфер доставляет тебя в небольшой аэропорт. После перелёта открывается вид на зелёный остров и светлый отель у моря.`,[{label:"Выйти из самолёта",run:islandScene}])}
-function islandScene(){render("Velvet Island Resort","У причала тебя встречает управляющая отелем. Она приветствует тебя и объясняет, что сегодня можно осмотреть территорию, получить ключ и ознакомиться с правилами проживания.",[{label:"Получить ключ от номера",run:roomScene},{label:"Спросить о правилах",run:rulesScene}])}
-function roomScene(){state.inventory.push("Ключ-карта");render("Номер","Номер просторный, с видом на море. На столе лежит карта территории и расписание мероприятий.",[{label:"Осмотреть карту",run:mapScene},{label:"Отдохнуть",run:()=>render("Отдых","Ты решаешь отдохнуть после дороги. Завтра можно будет подробнее исследовать остров.",[{label:"Завершить день",run:()=>{state.day=2;render("Утро второго дня","Новый день начинается с уведомления от администрации: сегодня доступна ознакомительная экскурсия.",[{label:"Посмотреть расписание",run:mapScene}])}}])}])}
-function rulesScene(){render("Правила курорта","На стойке регистрации тебе выдают памятку: уважай личные границы других гостей, соблюдай расписание и обращайся к персоналу, если нужна помощь.",[{label:"Понятно",run:roomScene}])}
-function mapScene(){render("Карта острова","На карте отмечены отель, сад, пляж, библиотека и административный корпус. Некоторые зоны открываются после знакомства с персоналом.",[{label:"Вернуться в номер",run:roomScene},{label:"Осмотреть сад",run:()=>render("Сад","Тихая дорожка ведёт к смотровой площадке. В журнале появляется заметка: «Исследовать территорию».",[{label:"Назад к карте",run:mapScene}])}])}
-function showInventory(){render("Инвентарь",state.inventory.length?state.inventory.join("\\n"):"Пока пусто",[{label:"Назад",run:()=>homeScene()}])}
-function showSettings(){render("Настройки","В этом прототипе доступны переключатели звука в боковой панели. Прогресс сохраняется в браузере на этом устройстве.",[{label:"Назад",run:()=>homeScene()}])}
-function saveGame(){localStorage.setItem("velvetIslandSave",JSON.stringify(state));alert("Игра сохранена в этом браузере.")}
-function loadGame(){const raw=localStorage.getItem("velvetIslandSave");if(!raw){alert("Сохранение не найдено.");return}try{state=JSON.parse(raw);render("Сохранение загружено",`С возвращением, ${state.name}! Продолжим историю.`,[{label:"Продолжить",run:state.day===0?homeScene:islandScene}])}catch(e){alert("Не удалось прочитать сохранение.")}}
-update();
+const photos={
+ anya:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700&auto=format&fit=crop&q=85",
+ host:"https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=700&auto=format&fit=crop&q=85",
+ manager:"https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=700&auto=format&fit=crop&q=85",
+ guest:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=700&auto=format&fit=crop&q=85"
+};
+let s={name:"",day:0,step:0,inventory:["Телефон","Приглашение"],clues:[]};
+const v=document.getElementById("view");
+function esc(x){return String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function top(){document.getElementById("player").textContent=s.name?`ИГРОК: ${s.name.toUpperCase()} · ДЕНЬ ${s.day}`:"ИСТОРИЯ · ВЫБОРЫ И ПОСЛЕДСТВИЯ";document.getElementById("day").textContent=`День ${s.day} · ${s.day?"Остров":"Пролог"}`}
+function nameScreen(){v.innerHTML=`<h2>Как тебя зовут?</h2><p>Имя будет появляться в диалогах.</p><input id="nm" maxlength="18" placeholder="Имя персонажа"><button class="primary" onclick="begin()">Продолжить</button>`}
+function begin(){let n=document.getElementById("nm").value.trim();if(n.length<2){alert("Введи имя минимум из двух символов.");return}s.name=n;s.day=0;scene1()}
+function show(title,speaker,img,text,choices){v.innerHTML=`<div class="scene"><img class="portrait" src="${img||photos.host}" alt="Портрет персонажа"><div><div class="eyebrow">VELVET ISLAND · ПРОЛОГ</div><h2>${esc(title)}</h2><div class="speaker">${esc(speaker)}</div><p class="dialogue">${esc(text)}</p><div class="actions" id="acts"></div></div></div>`;choices.forEach(c=>{let b=document.createElement("button");b.className="choice";b.textContent=c[0];b.onclick=c[1];document.getElementById("acts").append(b)});top()}
+function scene1(){show("Поздний вечер","Рассказчик",photos.anya,`Ты, ${s.name}, возвращаешься домой после тяжёлого дня. Аня сидит на кухне; разговор, который вы откладывали несколько недель, наконец начинается.\n\n— Нам нужно немного времени, чтобы разобраться во всём, — говорит она. В её голосе больше усталости, чем злости.`,[["Спокойно выслушать Аню",scene2],["Сменить тему и проверить телефон",phoneScene]])}
+function scene2(){show("Разговор","Аня",photos.anya,"— Я не хочу ссориться. Просто в последнее время мы почти не разговариваем по-настоящему. Может, нам обоим стоит немного выдохнуть?",[["Согласиться и пожелать ей спокойной ночи",phoneScene],["Спросить, чего она хочет дальше",()=>show("Честный ответ","Аня",photos.anya,"— Пока не знаю. Давай не будем принимать решения на эмоциях.",[["Закончить разговор",phoneScene]])]])}
+function phoneScene(){show("Неожиданное приглашение","Рассказчик",photos.host,`На телефоне появляется письмо от неизвестного организатора:\n\n«${s.name}, вы приглашены на трёхдневное знакомство с Velvet Island Resort. Проживание и трансфер оплачены. Если предложение вас заинтересовало, подтвердите участие на официальной странице».\n\nТы не помнишь, чтобы участвовал в каком-либо розыгрыше.`,[["Открыть подробности",inviteScene],["Удалить письмо",()=>show("Странное совпадение","Рассказчик",photos.host,"Через минуту приходит второе письмо: «Если у вас возникли вопросы, ответьте на это сообщение». Это уже не похоже на обычную рекламу.",[["Ответить организатору",inviteScene]])]])}
+function inviteScene(){show("Условия поездки","Рассказчик",photos.manager,"Страница выглядит профессионально. Указаны адрес курорта, контакт службы поддержки и возможность отказаться без штрафов. Но почти ничего не сказано о программе пребывания.",[["Запросить программу поездки",programScene],["Подтвердить участие",travelScene]])}
+function programScene(){show("Ответ организатора","Организатор",photos.manager,"«Подробная программа будет выдана при регистрации. На острове вас встретит управляющая курортом. Все активности добровольны, личные границы гостей соблюдаются». Ответ короткий, но хотя бы конкретный.",[["Подтвердить участие",travelScene],["Пока отложить решение",()=>show("Конец первой сцены","Рассказчик",photos.host,"Ты сохраняешь приглашение. История продолжится, когда будешь готов принять решение.",[["Вернуться к приглашению",inviteScene]])]])}
+function travelScene(){s.day=1;s.inventory.push("Билет на самолёт");show("Дорога на остров","Рассказчик",photos.host,`На следующий день трансфер привозит тебя в небольшой аэропорт. Перелёт проходит спокойно. В иллюминаторе появляется зелёный остров, окружённый бирюзовой водой.\n\nУ причала тебя ждёт представительница курорта.`,[["Поздороваться",arrivalScene]])}
+function arrivalScene(){show("Первая встреча","Марина · управляющая",photos.manager,`— Добро пожаловать, ${s.name}. Меня зовут Марина. Я помогу с регистрацией и отвечу на вопросы. Надеюсь, дорога прошла комфортно.`,[["Спросить о правилах курорта",rulesScene],["Сначала получить ключ от номера",roomScene]])}
+function rulesScene(){show("Правила острова","Марина · управляющая",photos.manager,"— Здесь несколько жилых зон, пляж, библиотека и закрытый исследовательский корпус. Гости могут свободно пользоваться общественными пространствами. В служебные помещения вход только с сопровождающим.",[["Поблагодарить и получить ключ",roomScene]])}
+function roomScene(){s.inventory.push("Ключ-карта номера");show("Номер с видом на море","Рассказчик",photos.host,"Номер оказывается просторным и светлым. На столе лежат карта острова и конверт с твоим именем. На конверте нет обратного адреса.",[["Открыть конверт",letterScene],["Сначала осмотреть карту",mapScene]])}
+function letterScene(){s.clues.push("Записка без подписи");show("Личное послание","Рассказчик",photos.host,`Внутри короткая записка: «Завтра в десять утра приходите в зимний сад. Есть кое-что, что вам следует узнать до начала экскурсии».\n\nПодписи нет.`,[["Положить записку в инвентарь",mapScene]])}
+function mapScene(){show("Карта острова","Рассказчик",photos.guest,"На карте отмечены отель, зимний сад, пляж, библиотека и административный корпус. Рядом с зимним садом стоит маленькая звёздочка, которой нет в легенде.",[["Закончить первый вечер",morningScene]])}
+function morningScene(){s.day=2;show("Утро первого дня","Рассказчик",photos.host,"Утром приходит сообщение от Марины: «Доброе утро! Экскурсия начнётся через полчаса. Если вчера вы нашли конверт, возьмите его с собой». Значит, записка была оставлена не случайно.",[["Отправиться в зимний сад",gardenScene],["Сначала осмотреть инвентарь",()=>{showInventory();}]])}
+function gardenScene(){show("Зимний сад","Елена · куратор гостей",photos.guest,`— Вы пришли вовремя, ${s.name}. Я Елена, отвечаю за программу знакомства с островом. Здесь всё устроено немного необычно, но спешить не будем.\n\nОна замечает конверт в твоих руках и на мгновение становится серьёзнее.`,[["Спросить, кто оставил записку",mysteryScene],["Попросить начать экскурсию",mapScene]])}
+function mysteryScene(){show("Первый секрет","Елена · куратор гостей",photos.guest,"— Это лучше объяснит хозяйка острова. Сегодня вечером у вас будет возможность с ней познакомиться. До тех пор советую осмотреть территорию и не терять карту.",[["Продолжить исследование острова",mapScene]])}
+function showPeople(){v.innerHTML=`<h2>Персонажи</h2><p class="muted">Знакомые лица, с которыми герой встретится в прологе.</p><div class="people"><article class="person"><img src="${photos.anya}" alt="Аня"><div><b>Аня</b><small>Девушка героя. Между ними накопились невысказанные вопросы.</small></div></article><article class="person"><img src="${photos.manager}" alt="Марина"><div><b>Марина</b><small>Управляющая курортом. Вежливая и собранная.</small></div></article><article class="person"><img src="${photos.guest}" alt="Елена"><div><b>Елена</b><small>Куратор гостей. Знает больше, чем говорит.</small></div></article><article class="person"><img src="${photos.host}" alt="Хозяйка"><div><b>Хозяйка острова</b><small>Пока остаётся загадкой.</small></div></article></div><div class="actions"><button class="secondary" onclick="morningScene()">Вернуться к истории</button></div>`}
+function showInventory(){v.innerHTML=`<h2>Инвентарь</h2><p>${s.inventory.map(esc).join("<br>")||"Пока пусто"}</p><p class="muted">Найденные заметки: ${s.clues.map(esc).join(", ")||"нет"}</p><button class="secondary" onclick="morningScene()">Назад к истории</button>`}
+function save(){localStorage.setItem("velvet-island-save",JSON.stringify(s));alert("Прогресс сохранён на этом устройстве.")}
+function load(){let x=localStorage.getItem("velvet-island-save");if(!x){alert("Сохранение не найдено.");return}try{s=JSON.parse(x);top();if(s.day>=2)morningScene();else if(s.day===1)arrivalScene();else scene1()}catch(e){alert("Не удалось загрузить сохранение.")}}
+top();
 </script>
 </body>
 </html>
