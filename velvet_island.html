@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Velvet Island</title>
+<style>
+:root{
+  --bg:#08080b;--panel:#111116;--panel2:#19191f;--line:#34343d;
+  --pink:#e47b9e;--purple:#a66bd0;--text:#f2edf2;--muted:#aaa1ad;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{min-height:100vh;display:flex;max-width:1500px;margin:auto;background:
+ radial-gradient(circle at 80% 10%,#25202b55,transparent 34%),
+ repeating-linear-gradient(135deg,#ffffff05 0 2px,transparent 2px 26px),var(--bg)}
+.sidebar{width:220px;flex:0 0 220px;background:#09090d;border-right:1px solid #28242d;padding:14px 12px;min-height:100vh}
+.brand{text-align:center;margin-bottom:14px}
+.brand-mark{height:76px;border:1px solid #433044;border-radius:8px;background:linear-gradient(135deg,#31192d,#12121a 60%,#40213a);display:grid;place-items:center;margin-bottom:8px;color:#f5b1cb;font-weight:800;letter-spacing:2px}
+.brand h1{font-size:17px;color:#f0a2bd;letter-spacing:1.4px}
+.version{font-size:11px;color:#928894}
+.panel{background:#111116;border:1px solid #302b35;border-radius:7px;padding:9px;margin:10px 0}
+.soundrow{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:12px;margin:4px 0}
+.toggle,.sidebtn,.choice,.mainbtn,.secondary{border:1px solid #39323d;background:#17151c;color:var(--text);border-radius:5px;padding:8px 10px;cursor:pointer}
+.toggle{font-size:11px;padding:3px 8px;color:#f0a2bd}
+.date{text-align:center;font-size:12px;line-height:1.55}
+.date small{color:var(--muted)}
+.sidebtn{display:block;width:100%;margin:6px 0;text-align:center;font-size:12px;background:#101015}
+.sidebtn:hover,.choice:hover,.secondary:hover{border-color:var(--pink);background:#211923}
+.main{flex:1;min-width:0;padding:24px;display:flex;align-items:center;justify-content:center}
+.screen{width:min(760px,100%);min-height:430px;padding:clamp(18px,4vw,38px);border:1px solid #29252e;border-radius:10px;background:#0d0d12eF;box-shadow:0 18px 60px #0008}
+h2{color:#ef9fbb;font-size:clamp(23px,4vw,32px);margin-bottom:12px}
+p{color:#d7ced8;margin:0 0 15px;white-space:pre-line}
+.muted{color:var(--muted)}
+.actions{display:flex;flex-direction:column;gap:9px;margin-top:22px}
+.choice{text-align:left;padding:12px 14px;font-size:14px}
+.mainbtn{background:linear-gradient(120deg,#bd527f,#7447a2);border:0;font-weight:700;padding:11px 18px}
+.secondary{padding:11px 18px}
+input{width:100%;max-width:320px;background:#17151c;border:1px solid #514153;border-radius:6px;padding:12px;color:white;font-size:16px;margin:12px 0}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid #302b35}
+.stats{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.stats b{color:#f0a2bd}
+.mobile-menu{display:none;position:fixed;z-index:5;top:10px;left:10px;background:#bd527f;color:white;border:0;border-radius:6px;padding:9px 12px;font-size:18px}
+.overlay{display:none}
+@media(max-width:700px){
+ .mobile-menu{display:block}
+ .sidebar{position:fixed;z-index:4;top:0;bottom:0;left:0;transform:translateX(-105%);transition:.2s;box-shadow:12px 0 30px #0008}
+ .sidebar.open{transform:translateX(0)}
+ .main{padding:62px 12px 18px;align-items:flex-start}
+ .screen{min-height:calc(100vh - 82px);padding:20px 16px}
+ .topline{padding-left:44px;align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<button class="mobile-menu" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Открыть меню">☰</button>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark">VELVET ISLAND</div>
+    <h1>VELVET ISLAND</h1>
+    <div class="version">v0.2 • Web prototype</div>
+  </div>
+  <div class="panel">
+    <div class="soundrow"><span>Музыка</span><button class="toggle" onclick="toggle(this)">Выкл</button></div>
+    <div class="soundrow"><span>Эффекты</span><button class="toggle" onclick="toggle(this)">Выкл</button></div>
+  </div>
+  <div class="panel date"><b id="dayLabel">День 0</b><br><small id="timeLabel">До начала истории</small></div>
+  <button class="sidebtn" onclick="showInventory()">ИНВЕНТАРЬ</button>
+  <button class="sidebtn" onclick="saveGame()">СОХРАНИТЬ</button>
+  <button class="sidebtn" onclick="loadGame()">ЗАГРУЗИТЬ</button>
+  <button class="sidebtn" onclick="showSettings()">НАСТРОЙКИ</button>
+  <button class="sidebtn" onclick="if(confirm('Начать сначала?')) location.reload()">ПЕРЕЗАПУСТИТЬ</button>
+</aside>
+<main class="main">
+<section class="screen">
+  <div class="topline"><div class="stats" id="stats">Игрок: <b>не создан</b></div><div class="muted" id="chapter">ПРОЛОГ</div></div>
+  <div id="content">
+    <h2>Velvet Island</h2>
+    <p>История начинается не на острове…</p>
+    <p class="muted">Интерактивная история с выбором, заданиями и исследованием загадочного курорта.</p>
+    <div class="actions">
+      <button class="mainbtn" onclick="nameScreen()">Начать новую игру</button>
+      <button class="secondary" onclick="loadGame()">Продолжить</button>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+let state={name:"",day:0,chapter:"Пролог",scene:"intro",inventory:["Телефон","Ключ от номера"],flags:{}};
+function toggle(btn){btn.textContent=btn.textContent==="Выкл"?"Вкл":"Выкл";btn.style.background=btn.textContent==="Вкл"?"#713d60":""}
+function update(){
+ $("#dayLabel").textContent=`День ${state.day}`;
+ $("#timeLabel").textContent=state.day===0?"До начала истории":"Островной курорт";
+ $("#stats").innerHTML=`Игрок: <b>${escapeHtml(state.name||"не создан")}</b>　 День: <b>${state.day}</b>`;
+ $("#chapter").textContent=state.chapter.toUpperCase();
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(title,text,choices){
+ $("#content").innerHTML=`<h2>${escapeHtml(title)}</h2><p>${escapeHtml(text)}</p><div class="actions" id="actions"></div>`;
+ choices.forEach(c=>{let b=document.createElement("button");b.className="choice";b.textContent=c.label;b.onclick=c.run;$("#actions").append(b)});
+ update();
+}
+function nameScreen(){
+ $("#content").innerHTML=`<h2>Как тебя зовут?</h2><p>Имя будет использоваться в диалогах.</p><input id="playerName" maxlength="18" placeholder="Введи имя"><div class="actions"><button class="mainbtn" onclick="startGame()">Продолжить</button></div>`;
+ $("#playerName").focus();
+}
+function startGame(){
+ const n=$("#playerName").value.trim();if(n.length<2){alert("Введи имя (минимум 2 символа).");return}
+ state.name=n;state.day=0;state.chapter="Пролог";state.scene="home";homeScene();
+}
+function homeScene(){
+ render("Дома",`Уже поздний вечер. ${state.name}, после непростого дня ты получаешь неожиданное сообщение: тебе предлагают бесплатную поездку на закрытый островной курорт. Предложение кажется странным, но любопытство берёт верх.`,[
+ {label:"Изучить сообщение",run:()=>render("Неожиданное приглашение","В сообщении указаны дата поездки, трансфер и контакт организатора. Условия можно проверить перед подтверждением.",[{label:"Подтвердить поездку",run:travelScene},{label:"Отложить решение",run:()=>render("Пауза","Ты сохраняешь сообщение и решаешь сначала собрать больше информации.",[{label:"Вернуться к приглашению",run:homeScene}])}])}
+ ]);
+}
+function travelScene(){state.day=1;state.chapter="Первый день";render("Дорога",`На следующий день трансфер доставляет тебя в небольшой аэропорт. После перелёта открывается вид на зелёный остров и светлый отель у моря.`,[{label:"Выйти из самолёта",run:islandScene}])}
+function islandScene(){render("Velvet Island Resort","У причала тебя встречает управляющая отелем. Она приветствует тебя и объясняет, что сегодня можно осмотреть территорию, получить ключ и ознакомиться с правилами проживания.",[{label:"Получить ключ от номера",run:roomScene},{label:"Спросить о правилах",run:rulesScene}])}
+function roomScene(){state.inventory.push("Ключ-карта");render("Номер","Номер просторный, с видом на море. На столе лежит карта территории и расписание мероприятий.",[{label:"Осмотреть карту",run:mapScene},{label:"Отдохнуть",run:()=>render("Отдых","Ты решаешь отдохнуть после дороги. Завтра можно будет подробнее исследовать остров.",[{label:"Завершить день",run:()=>{state.day=2;render("Утро второго дня","Новый день начинается с уведомления от администрации: сегодня доступна ознакомительная экскурсия.",[{label:"Посмотреть расписание",run:mapScene}])}}])}])}
+function rulesScene(){render("Правила курорта","На стойке регистрации тебе выдают памятку: уважай личные границы других гостей, соблюдай расписание и обращайся к персоналу, если нужна помощь.",[{label:"Понятно",run:roomScene}])}
+function mapScene(){render("Карта острова","На карте отмечены отель, сад, пляж, библиотека и административный корпус. Некоторые зоны открываются после знакомства с персоналом.",[{label:"Вернуться в номер",run:roomScene},{label:"Осмотреть сад",run:()=>render("Сад","Тихая дорожка ведёт к смотровой площадке. В журнале появляется заметка: «Исследовать территорию».",[{label:"Назад к карте",run:mapScene}])}])}
+function showInventory(){render("Инвентарь",state.inventory.length?state.inventory.join("\\n"):"Пока пусто",[{label:"Назад",run:()=>homeScene()}])}
+function showSettings(){render("Настройки","В этом прототипе доступны переключатели звука в боковой панели. Прогресс сохраняется в браузере на этом устройстве.",[{label:"Назад",run:()=>homeScene()}])}
+function saveGame(){localStorage.setItem("velvetIslandSave",JSON.stringify(state));alert("Игра сохранена в этом браузере.")}
+function loadGame(){const raw=localStorage.getItem("velvetIslandSave");if(!raw){alert("Сохранение не найдено.");return}try{state=JSON.parse(raw);render("Сохранение загружено",`С возвращением, ${state.name}! Продолжим историю.`,[{label:"Продолжить",run:state.day===0?homeScene:islandScene}])}catch(e){alert("Не удалось прочитать сохранение.")}}
+update();
+</script>
+</body>
+</html>
